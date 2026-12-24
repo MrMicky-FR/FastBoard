@@ -117,7 +117,7 @@ public abstract class FastBoardBase<T> {
                             Arrays.stream(playerConnectionClass.getSuperclass().getMethods()),
                             Arrays.stream(playerConnectionClass.getMethods())
                     )
-                    .filter(m -> m.getParameterCount() == 1 && m.getParameterTypes()[0] == packetClass)
+                    .filter(m -> m.getParameterCount() == 1 && m.getParameterTypes()[0] == packetClass && m.getReturnType() == void.class)
                     .findFirst().orElseThrow(NoSuchMethodException::new);
             Optional<Class<?>> displaySlotEnum = FastReflection.nmsOptionalClass("world.scores", "DisplaySlot");
             CHAT_COMPONENT_CLASS = FastReflection.nmsClass("network.chat", "IChatBaseComponent", "Component");
