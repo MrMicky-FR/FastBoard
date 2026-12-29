@@ -779,7 +779,8 @@ public abstract class FastBoardBase<T> {
             return;
         }
 
-        Object text = toMinecraftComponent(getLineByScore(score));
+        // In team mode the prefix and suffix already contain the line text.
+        Object text = toMinecraftComponent(hasCustomScores() ? getLineByScore(score) : emptyLine());
         T rawFormat = getLineByScore(this.scores, score);
         Object format = rawFormat != null
                 ? FIXED_NUMBER_FORMAT.invoke(toMinecraftComponent(rawFormat))
